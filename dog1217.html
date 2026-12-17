@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1217 일본 동물 랭킹 업로드 노트</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --sunk: #f7f9fa;
+    --ink: #161a1d;
+    --muted: #5c6770;
+    --line: #dfe5e9;
+    --accent: #ff7b1c;
+    --accent-dark: #e06208;
+    --ok: #1b8a4b;
+    --badge-bg: #fff3e8;
+    --badge-ink: #c45100;
+    --sub-bg: #eef4ff;
+    --sub-ink: #1c4db8;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1215;
+      --card: #181d22;
+      --sunk: #20262d;
+      --ink: #edf1f5;
+      --muted: #98a4b0;
+      --line: #2d3640;
+      --accent: #ff943d;
+      --accent-dark: #ff7b1c;
+      --ok: #29b366;
+      --badge-bg: #3b2412;
+      --badge-ink: #ffba82;
+      --sub-bg: #172742;
+      --sub-ink: #8fb8ff;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(40px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+  header { padding: 4px 2px; }
+  header .eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+  header h1 { margin: 4px 0 6px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 14px;
+  }
+  .card-head { display: grid; gap: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--badge-bg); color: var(--badge-ink);
+  }
+  .badge.sub { background: var(--sub-bg); color: var(--sub-ink); }
+  .filename {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12.5px; color: var(--muted); word-break: break-all;
+  }
+  .kr-note { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; }
+  .block { display: grid; gap: 8px; }
+  .block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .box {
+    background: var(--sunk);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15px;
+    user-select: all;
+  }
+  .box.title-box { font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .box.tag-box { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .btn {
+    border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+    font-size: 13.5px; font-weight: 700; padding: 9px 14px; min-height: 38px;
+    cursor: pointer; flex-shrink: 0; transition: transform .08s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn.ghost {
+    background: transparent; color: var(--accent); border: 1.5px solid var(--accent);
+    padding: 7px 12px; font-size: 12.5px; min-height: 34px;
+  }
+  .btn.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">JP ANIMAL RANKING · 2026-12-17</div>
+    <h1>1217 일본 동물 랭킹 업로드 노트</h1>
+    <p>원터치 복사 버튼으로 유튜브 쇼츠 제목·설명·태그를 바로 붙여넣으세요.</p>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="badges">
+        <span class="badge">TOP 7</span>
+        <span class="badge sub">jp_orange · 50.3s · 1080p</span>
+      </div>
+      <p class="kr-note">1편 · 세계에서 터진 기적의 맹수·야생동물 구조 순간 TOP 7</p>
+      <div class="filename">1217_JP_奇跡の猛獣救出_TOP7_v2_final.mp4</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">추천 제목</span>
+        <button class="btn" onclick="copyText('t1', this)">제목 복사</button>
+      </div>
+      <div id="t1" class="box title-box">世界でバズった奇跡の猛獣救出TOP7！1位の子象の再会に涙腺崩壊… #shorts #動物 #感動</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">대체 제목 A</span>
+        <button class="btn ghost" onclick="copyText('t1a', this)">복사</button>
+      </div>
+      <div id="t1a" class="box">命がけで野生動物を救った奇跡の瞬間TOP7！虎とイノシシが井戸で… #shorts #猛獣 #救出</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">대체 제목 B</span>
+        <button class="btn ghost" onclick="copyText('t1b', this)">복사</button>
+      </div>
+      <div id="t1b" class="box">死にかけた猛獣たちを救出した神対応TOP7！巨大ジンベエザメが海へ帰る瞬間 #shorts #動物動画</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">설명글 (순위 요약 + 댓글 유도 + 해시태그)</span>
+        <button class="btn" onclick="copyText('d1', this)">설명글 복사</button>
+      </div>
+      <div id="d1" class="box">世界中で大反響を呼んだ、命がけの猛獣・野生動物救出劇TOP7をまとめました！
+
+【ランキング一覧】
+7位：湖で頭に瓶が外れない熊を素手で救出
+6位：柵に前足が挟まった子ヘラジカを斧で救出
+5位：首にビニールが絡まった赤ちゃんアザラシ
+4位：罠にかかった巨大オオカミを命がけで解放
+3位：深い井戸に一緒に落ちた虎とイノシシの奇跡
+2位：太いロープが食い込んだ巨大ジンベエザメ
+1位：泥沼にはまった生後5日の子象と母象の再会
+
+あなたはどの救出劇が一番心に残りましたか？
+ぜひコメント欄で教えてください🐾✨
+
+#shorts #動物 #猛獣 #野生動物 #救出 #感動 #動物動画 #ランキング #癒し #奇跡</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">태그</span>
+        <button class="btn ghost" onclick="copyText('g1', this)">태그 복사</button>
+      </div>
+      <div id="g1" class="box tag-box">動物,猛獣,野生動物,動物救出,感動,動物動画,ランキング,TOP7,熊,オオカミ,虎,ジンベエザメ,象,アザラシ,ヘラジカ,奇跡,shorts</div>
+    </div>
+  </section>
+</div>
+<script>
+function copyText(id, btn) {
+  const txt = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.innerText;
+    btn.classList.add('done');
+    btn.innerText = '복사 완료!';
+    setTimeout(() => { btn.classList.remove('done'); btn.innerText = orig; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
