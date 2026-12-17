@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1216 일본 강아지 랭킹 업로드 노트</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --sunk: #f7f9fa;
+    --ink: #161a1d;
+    --muted: #5c6770;
+    --line: #dfe5e9;
+    --accent: #ff4d79;
+    --accent-dark: #e0335f;
+    --ok: #1b8a4b;
+    --badge-bg: #fff0f4;
+    --badge-ink: #c9244f;
+    --sub-bg: #eef4ff;
+    --sub-ink: #1c4db8;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1215;
+      --card: #181d22;
+      --sunk: #20262d;
+      --ink: #edf1f5;
+      --muted: #98a4b0;
+      --line: #2d3640;
+      --accent: #ff5c86;
+      --accent-dark: #ff3c6e;
+      --ok: #29b366;
+      --badge-bg: #3a1924;
+      --badge-ink: #ff9ab4;
+      --sub-bg: #172742;
+      --sub-ink: #8fb8ff;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(40px, env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+  header { padding: 4px 2px; }
+  header .eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+  header h1 { margin: 4px 0 6px; font-size: 24px; line-height: 1.25; }
+  header p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 14px;
+  }
+  .card-head { display: grid; gap: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--badge-bg); color: var(--badge-ink);
+  }
+  .badge.sub { background: var(--sub-bg); color: var(--sub-ink); }
+  .filename {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12.5px; color: var(--muted); word-break: break-all;
+  }
+  .kr-note { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; }
+
+  .block { display: grid; gap: 8px; }
+  .block-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .box {
+    background: var(--sunk);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15px;
+    user-select: all;
+  }
+  .box.title-box { font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .box.tag-box { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  .btn {
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    min-height: 38px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .08s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 7px 12px;
+    font-size: 12.5px;
+    min-height: 34px;
+  }
+  .btn.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+  .alt-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .alt-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--sunk); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 11px; font-size: 13.5px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #161a1d;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 99;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">2026-12-16 · MOBILE UPLOAD NOTE</div>
+    <h1>일본 강아지 랭킹 업로드 노트 🐶</h1>
+    <p>버튼 한 번 누르면 바로 복사됩니다. (어제 최종본 3편 중 2편 + 방귀편 포함)</p>
+  </header>
+
+  <!-- 1번: 도키리 신반응 -->
+  <section class="card">
+    <div class="card-head">
+      <div class="badges">
+        <span class="badge">1편 · 도키리 신반응 TOP5</span>
+        <span class="badge sub">12/16 23:10</span>
+      </div>
+      <div class="filename">1216_JP_犬へのドッキリ神反応_TOP5_final.mp4</div>
+      <p class="kr-note">5위 사라진 주인 → 4위 투명 랩 → 3위 옆 개한테 화풀이 → 2위 사료 뺏기 → 1위 3D 함정 러그</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">제목 (추천)</span>
+        <button class="btn" data-copy="t1">제목 복사</button>
+      </div>
+      <div class="box title-box" id="t1">犬へのドッキリ神反応TOP5！1位の回避力が賢すぎるw #shorts #犬 #ドッキリ</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">대체 제목</span>
+      </div>
+      <ul class="alt-list">
+        <li>
+          <span id="t1a">世界でバズった犬へのドッキリ神反応TOP5🐶 3位の八つ当たりが草w #shorts</span>
+          <button class="btn ghost" data-copy="t1a">복사</button>
+        </li>
+        <li>
+          <span id="t1b">犬にドッキリ仕掛けた結果…反応が人間すぎて爆笑TOP5 #shorts #おもしろ犬</span>
+          <button class="btn ghost" data-copy="t1b">복사</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">설명글</span>
+        <button class="btn" data-copy="d1">설명 복사</button>
+      </div>
+      <div class="box" id="d1">犬たちにドッキリを仕掛けた結果、反応が面白すぎて世界でバズった神瞬間TOP5🐶✨
+
+5位：飼い主が消えた（パニック大暴れw）
+4位：見えない壁に激突（透明ラップに困惑）
+3位：消えた瞬間ケンカ（なぜか隣に八つ当たりw）
+2位：エサ横取りドッキリ（ガチ抗議が可愛すぎ）
+1位：3D落とし穴ラグ（本物だと思ってガチ回避！）
+
+あなたが一番笑ったのは何位でしたか？コメントで教えてください👇🐾
+
+#shorts #犬 #おもしろ犬 #ドッキリ #犬のいる暮らし #癒し #爆笑 #動物 #ペット #ランキング</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">태그 (쉼표 구분)</span>
+        <button class="btn ghost" data-copy="g1">태그 복사</button>
+      </div>
+      <div class="box tag-box" id="g1">犬,おもしろ犬,ドッキリ,犬 ドッキリ,神反応,ランキング,TOP5,犬のいる暮らし,爆笑,癒し,かわいい犬,動物,ペット,shorts</div>
+    </div>
+  </section>
+
+  <!-- 2번: 개 폭소 신반응 -->
+  <section class="card">
+    <div class="card-head">
+      <div class="badges">
+        <span class="badge">2편 · 개 폭소 신반응 TOP5</span>
+        <span class="badge sub">12/16 23:49</span>
+      </div>
+      <div class="filename">1216_JP_犬の爆笑神反応_TOP5_v2_final.mp4</div>
+      <p class="kr-note">5위 레몬 격노 → 4위 말하는 선인장 → 3위 사라진 순간 싸움 → 2위 공룡 도키리 → 1위 꾀병 연기견</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">제목 (추천)</span>
+        <button class="btn" data-copy="t2">제목 복사</button>
+      </div>
+      <div class="box title-box" id="t2">世界でバズった犬の爆笑神反応TOP5！1位の仮病がアカデミー賞級w #shorts #犬 #爆笑</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">대체 제목</span>
+      </div>
+      <ul class="alt-list">
+        <li>
+          <span id="t2a">犬の爆笑神反応TOP5🐶 初めてレモン舐めた子犬の反応が草w #shorts</span>
+          <button class="btn ghost" data-copy="t2a">복사</button>
+        </li>
+        <li>
+          <span id="t2b">人間より演技がうまい犬！？世界でバズった犬の神反応TOP5 #shorts #おもしろ犬</span>
+          <button class="btn ghost" data-copy="t2b">복사</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">설명글</span>
+        <button class="btn" data-copy="d2">설명 복사</button>
+      </div>
+      <div class="box" id="d2">見ているだけで腹筋崩壊！世界でバズった犬たちの爆笑神反応TOP5🐶🔥
+
+5位：レモンに激怒（酸っぱすぎてブチギレダンスw）
+4位：しゃべるサボテン（返事されて完全フリーズ）
+3位：消えた瞬間ケンカ（なぜか隣の犬とガチ喧嘩w）
+2位：恐竜ドッキリ（腰抜かしてガチ逃走w）
+1位：演技派の仮病犬（急にスタスタ歩き出すの詐欺だろw）
+
+1位の演技力、何点だと思いますか？ぜひコメントで教えてください👇🐾
+
+#shorts #犬 #おもしろ犬 #爆笑 #犬のいる暮らし #癒し #動物 #ペット #ハプニング #ランキング</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">태그 (쉼표 구분)</span>
+        <button class="btn ghost" data-copy="g2">태그 복사</button>
+      </div>
+      <div class="box tag-box" id="g2">犬,おもしろ犬,爆笑,神反応,ランキング,TOP5,子犬,仮病,ドッキリ,犬のいる暮らし,癒し,かわいい犬,動物,ペット,shorts</div>
+    </div>
+  </section>
+
+  <!-- 3번(보너스): 자기 방귀에 놀란 개 -->
+  <section class="card">
+    <div class="card-head">
+      <div class="badges">
+        <span class="badge">보너스 · 자기 방귀에 놀란 개 TOP5</span>
+        <span class="badge sub">12/16 22:49</span>
+      </div>
+      <div class="filename">1216_JP_自分のおならに驚く犬_TOP5_final.mp4</div>
+      <p class="kr-note">5위 마이크 폭음 → 4위 꿀잠 중 깜짝 → 3위 새끼 강아지 폭음포 → 2위 엉덩이 응시 → 1위 옆 고양이 헛구역질</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">제목 (추천)</span>
+        <button class="btn" data-copy="t3">제목 복사</button>
+      </div>
+      <div class="box title-box" id="t3">自分のおならに驚く犬TOP5！1位の隣の猫がガチでえずいて草w #shorts #犬 #爆笑</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">대체 제목</span>
+      </div>
+      <ul class="alt-list">
+        <li>
+          <span id="t3a">自分のおならにビビる犬たちTOP5🐶 3位の子犬の音が嘘だろw #shorts</span>
+          <button class="btn ghost" data-copy="t3a">복사</button>
+        </li>
+        <li>
+          <span id="t3b">世界でバズったおならに驚く犬の瞬間TOP5！猫の反応がガチすぎw #shorts #おもしろ犬</span>
+          <button class="btn ghost" data-copy="t3b">복사</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">설명글</span>
+        <button class="btn" data-copy="d3">설명 복사</button>
+      </div>
+      <div class="box" id="d3">自分のおならの音とニオイに本気で驚く犬たちTOP5🐶💨
+
+5位：マイクで爆音（自分の音にビビって逃走w）
+4位：爆睡から即起き（気持ちよく寝てたのに飛び起きる）
+3位：子犬の爆音砲（小さい体から嘘みたいな爆音w）
+2位：お尻をガン見（二度見して結局逃亡w）
+1位：猫の反応がガチ（隣の猫がガチでえずいて草w）
+
+何位のリアクションが一番ツボでしたか？コメントで教えてください👇🐾
+
+#shorts #犬 #おなら #おもしろ犬 #爆笑 #猫 #犬のいる暮らし #癒し #動物 #ランキング</div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span class="label">태그 (쉼표 구분)</span>
+        <button class="btn ghost" data-copy="g3">태그 복사</button>
+      </div>
+      <div class="box tag-box" id="g3">犬,おなら,おもしろ犬,爆笑,猫,ランキング,TOP5,子犬,犬のいる暮らし,癒し,かわいい犬,動物,ペット,shorts</div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">복사되었습니다!</div>
+
+<script>
+(function() {
+  const toast = document.getElementById('toast');
+  let timer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      const text = el.textContent.trim();
+      const ok = await copyText(text);
+      if (ok) {
+        const prev = btn.textContent;
+        btn.classList.add('done');
+        btn.textContent = '복사됨 ✓';
+        showToast('클립보드에 복사되었습니다!');
+        setTimeout(() => {
+          btn.classList.remove('done');
+          btn.textContent = prev;
+        }, 1200);
+      } else {
+        showToast('길게 눌러서 직접 복사해주세요');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
